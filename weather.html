@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Weather Advisory</h1>
+    <p>Enter a city name to fetch live weather data from OpenWeatherMap and receive farming advice.</p>
+</section>
+
+<form class="form-card auto-loading-form compact-form" method="post" action="{{ url_for('weather') }}">
+    <label>
+        City Name
+        <input type="text" name="city" value="{{ city }}" placeholder="e.g. Coimbatore" required>
+    </label>
+    <button class="button primary" type="submit">Get Weather</button>
+</form>
+
+{% if weather %}
+<section class="result-panel">
+    <div class="result-highlight">
+        <h2>{{ weather.city }}</h2>
+        <p>{{ weather.description }}</p>
+    </div>
+    <div class="detail-grid">
+        <div class="detail-card">
+            <span>Temperature</span>
+            <strong>{{ weather.temperature }} °C</strong>
+        </div>
+        <div class="detail-card">
+            <span>Humidity</span>
+            <strong>{{ weather.humidity }}%</strong>
+        </div>
+        <div class="detail-card wide">
+            <span>Farming Advice</span>
+            <strong>{{ advice }}</strong>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

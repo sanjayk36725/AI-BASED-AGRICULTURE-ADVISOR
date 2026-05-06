@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Disease Detection</h1>
+    <p>Upload a clear plant leaf image to detect possible disease and receive treatment guidance.</p>
+</section>
+
+<form class="form-card auto-loading-form" method="post" action="{{ url_for('predict_disease_route') }}" enctype="multipart/form-data">
+    <label class="file-input">
+        Leaf Image
+        <input type="file" name="leaf_image" accept=".png,.jpg,.jpeg,.webp" required>
+    </label>
+    <p class="helper-text">Use a focused image with good lighting for better predictions.</p>
+    <button class="button primary" type="submit">Analyze Image</button>
+</form>
+{% endblock %}

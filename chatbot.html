@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Farmer Chatbot</h1>
+    <p>Ask a simple question about crops, fertilizers, diseases, or weather.</p>
+</section>
+
+<form class="form-card auto-loading-form compact-form" method="post" action="{{ url_for('chatbot') }}">
+    <label>
+        Your Question
+        <input type="text" name="query" value="{{ query }}" placeholder="How do I choose fertilizer?" required>
+    </label>
+    <button class="button primary" type="submit">Ask</button>
+</form>
+
+{% if answer %}
+<section class="result-panel">
+    <div class="detail-card wide">
+        <span>Chatbot Reply</span>
+        <strong>{{ answer }}</strong>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

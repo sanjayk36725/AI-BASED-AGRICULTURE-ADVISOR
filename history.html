@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Recent History</h1>
+    <p>Latest crop, disease, and weather requests stored in SQLite.</p>
+</section>
+
+<section class="table-card">
+    <table>
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>Input</th>
+                <th>Result</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in rows %}
+            <tr>
+                <td>{{ row.feature }}</td>
+                <td>{{ row.user_input }}</td>
+                <td>{{ row.result }}</td>
+                <td>{{ row.created_at }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No predictions stored yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

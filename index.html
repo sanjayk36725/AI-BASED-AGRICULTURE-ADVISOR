@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">Smart Farming Assistant</span>
+        <h1>Machine learning support for crop planning, fertilizer choices, disease checks, and weather alerts.</h1>
+        <p>Use this Flask-based agriculture advisor to turn field readings and leaf images into practical, farmer-friendly recommendations.</p>
+        <div class="hero-actions">
+            <a class="button primary" href="{{ url_for('crop') }}">Start Crop Analysis</a>
+            <a class="button secondary" href="{{ url_for('disease') }}">Check Leaf Disease</a>
+        </div>
+    </div>
+    <div class="hero-panel">
+        <div class="metric-card">
+            <h3>Crop Model Accuracy</h3>
+            <p>{{ crop_accuracy }}</p>
+        </div>
+        <div class="metric-card">
+            <h3>Disease Model Accuracy</h3>
+            <p>{{ disease_accuracy }}</p>
+        </div>
+        <div class="metric-card">
+            <h3>Weather Advisory</h3>
+            <p>OpenWeatherMap-ready</p>
+        </div>
+    </div>
+</section>
+
+<section class="grid cards-grid">
+    <article class="info-card">
+        <h2>Crop Recommendation</h2>
+        <p>Enter NPK values, temperature, humidity, pH, and rainfall to get the best-suited crop.</p>
+    </article>
+    <article class="info-card">
+        <h2>Fertilizer Recommendation</h2>
+        <p>The app combines crop output and nutrient gaps to recommend a matching fertilizer strategy.</p>
+    </article>
+    <article class="info-card">
+        <h2>Disease Detection</h2>
+        <p>Upload a plant leaf image for CNN-based classification with confidence score and treatment advice.</p>
+    </article>
+    <article class="info-card">
+        <h2>Weather Advisory</h2>
+        <p>Fetch live weather conditions by city and get practical field advice based on heat, humidity, and rain.</p>
+    </article>
+</section>
+{% endblock %}
